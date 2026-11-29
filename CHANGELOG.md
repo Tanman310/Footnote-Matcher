@@ -14,6 +14,7 @@ Pull requests that change anything users or contributors would notice add a line
 - The Google Workspace Marketplace listing text, icons and card banner in `docs/marketplace/`.
 - A Sponsor button on the GitHub repository that links to the maintainer's Buy Me a Coffee page (`.github/FUNDING.yml`).
 - A Buy Me a Coffee link on the website's home page and in its footer.
+- Sections in the privacy policy on how data is protected, how long it's kept, and how to delete it.
 
 ## [1.0.0] - 2026-11-26
 
