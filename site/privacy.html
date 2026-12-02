@@ -26,7 +26,7 @@
 
   <main>
     <h1>Privacy policy</h1>
-    <p class="updated">Last updated: November 29, 2026</p>
+    <p class="updated">Last updated: December 2, 2026</p>
 
     <p>This policy describes what the Footnote Matcher add-on for Google Docs does with your information. Footnote Matcher is made by Marcus Miller. In short: it only works on the document you have open, it stores your footnote style and settings inside that document, and it doesn't send your data anywhere.</p>
 
@@ -56,7 +56,7 @@
     <p>The Settings dialog loads Google's standard stylesheet for add-ons from <code>ssl.gstatic.com</code>, which is part of how Google Docs displays add-on dialogs.</p>
 
     <h2>Error logs</h2>
-    <p>If something goes wrong while Footnote Matcher runs, Google Apps Script records the error message in the developer's Google Cloud error logs, as it does for every Apps Script add-on. Footnote Matcher's error messages describe what failed (for example, that a footnote couldn't be read). They don't include the text of your document. The developer uses these logs only to find and fix bugs.</p>
+    <p>If something goes wrong while Footnote Matcher runs, Google Apps Script records the error message, and the place in Footnote Matcher's code where it happened, in the developer's Google Cloud error logs, as it does for every Apps Script add-on. Footnote Matcher's error messages describe what failed (for example, that a footnote couldn't be read). They don't include the text of your document. Google labels these log entries with a temporary key instead of your name or email address, so the developer can't tell who you are from them. The developer uses these logs only to find and fix bugs.</p>
 
     <h2>How your data is protected</h2>
     <p>Footnote Matcher has no servers or databases of its own. Everything it handles stays inside Google's systems and is protected by Google's security:</p>
@@ -70,8 +70,8 @@
 
     <h2>How long data is kept and how to delete it</h2>
     <ul>
-      <li><strong>Stored formatting and settings.</strong> These stay in the document until they are replaced or the document is deleted. Matching again replaces the last match, saving a new style replaces the old one, and changing a setting replaces its old value. Uninstalling the add-on doesn't remove them. Deleting the document (and emptying it from your Google Drive trash) deletes them with it.</li>
-      <li><strong>Error logs.</strong> Google Cloud deletes error log entries automatically after 30 days. You can ask for earlier deletion of any log entry that relates to your use of the add-on by emailing <a href="mailto:footnote-matcher@miller310.com">footnote-matcher@miller310.com</a>, and it will be deleted.</li>
+      <li><strong>Stored formatting and settings.</strong> These stay in the document until they are replaced or the document is deleted. Matching again replaces the last match, saving a new style replaces the old one, and changing a setting replaces its old value. Uninstalling the add-on doesn't remove them. Deleting the document (and emptying it from your Google Drive trash) deletes them with it. Because they're stored in your document, which the developer can't access, you control them, and the developer can't delete them for you.</li>
+      <li><strong>Error logs.</strong> Google Cloud deletes error log entries automatically after 30 days. You can ask for them to be deleted sooner by emailing <a href="mailto:footnote-matcher@miller310.com">footnote-matcher@miller310.com</a>. Google Cloud can only delete these logs as a whole, not one person's entries, so the developer will delete all of the add-on's error logs.</li>
       <li><strong>Your document.</strong> Footnote Matcher keeps no copy of your document or its text. It only changes the formatting of the footnotes in the document itself, and you can undo those changes with Edit → Undo or the document's version history.</li>
     </ul>
 
