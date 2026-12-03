@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 Pull requests that change anything users or contributors would notice add a line under **Unreleased**.
 
-## [Unreleased]
+## [1.1.0] - 2026-12-02
 
 ### Added
 
