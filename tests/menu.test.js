@@ -72,7 +72,7 @@ function setUp(options = {}) {
   });
 }
 
-test('onOpen builds the menu in two sections with Settings below a separator', () => {
+test('onOpen builds the menu in two sections with Settings and Clear saved data below a separator', () => {
   const { ctx, menu } = setUp();
   ctx.onOpen({});
   assert.deepEqual(
@@ -87,6 +87,7 @@ test('onOpen builds the menu in two sections with Settings below a separator', (
       'Apply saved style to selected footnote',
       '---',
       'Settings',
+      'Clear saved data',
     ]
   );
   for (const item of menu) {

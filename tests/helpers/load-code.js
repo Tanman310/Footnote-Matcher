@@ -44,6 +44,8 @@ const Attribute = new Proxy({}, { get: (target, name) => name });
  * @param {Object=} options
  * @param {Object=} options.properties Initial document properties (key → string).
  * @param {Object=} options.namedStyle What Body.getHeadingAttributes returns.
+ * @param {string=} options.alertAnswer The button a YES_NO alert returns
+ *     ('YES' or 'NO'). Defaults to 'YES'.
  * @return {{ctx: Object, run: function(string): *, properties: Object, alerts: Array, menu: Array}}
  *     The context (Code.js functions are its properties), a function that
  *     evaluates code in it (for constants such as SETTING_GROUPS, which are not
@@ -57,8 +59,12 @@ function loadCode(options = {}) {
   const menu = [];
 
   const ui = {
-    ButtonSet: { OK: 'OK' },
-    alert: (title, message) => alerts.push({ title, message }),
+    ButtonSet: { OK: 'OK', YES_NO: 'YES_NO' },
+    Button: { OK: 'OK', YES: 'YES', NO: 'NO' },
+    alert: (title, message, buttons) => {
+      alerts.push({ title, message, buttons });
+      return buttons === 'YES_NO' ? options.alertAnswer || 'YES' : 'OK';
+    },
     createAddonMenu() {
       const builder = {
         addItem: (label, fn) => (menu.push({ label, fn }), builder),
@@ -87,6 +93,10 @@ function loadCode(options = {}) {
         getProperty: (key) => (key in properties ? properties[key] : null),
         setProperty: (key, value) => {
           properties[key] = String(value);
+        },
+        getProperties: () => Object.assign({}, properties),
+        deleteAllProperties: () => {
+          for (const key of Object.keys(properties)) delete properties[key];
         },
       }),
     },

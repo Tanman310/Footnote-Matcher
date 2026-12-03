@@ -48,7 +48,7 @@ This must match the app name on the OAuth consent screen.
 > • Save selection as saved style keeps a style you can return to with Apply saved style.
 > • Settings let you choose which kinds of formatting to leave alone, so footnotes can keep their own fonts, indents or anything else. Settings are saved in each document.
 >
-> Privacy: Footnote Matcher only works on the document you have open. It doesn't send your data anywhere and doesn't collect analytics. It stores only your footnote style and settings, inside that document.
+> Privacy: Footnote Matcher only works on the document you have open. It doesn't send your data anywhere and doesn't collect analytics. It stores only your footnote style and settings, inside that document, and Clear saved data deletes them.
 >
 > Footnote Matcher is free and open source under the GNU Affero General Public License v3.0 or later, with no ads or paid features. Source code: https://github.com/Tanman310/Footnote-Matcher
 
