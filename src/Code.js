@@ -253,6 +253,7 @@ function onOpen(e) {
     .addItem('Apply saved style to selected footnote', 'applySavedStyleToSelectedFootnotes')
     .addSeparator()
     .addItem('Settings', 'showSettings')
+    .addItem('Clear saved data', 'clearSavedData')
     .addToUi();
 }
 
@@ -268,6 +269,40 @@ function showSettings() {
     template.settings = loadSettings_();
     const output = template.evaluate().setWidth(340).setHeight(800);
     DocumentApp.getUi().showModalDialog(output, 'Footnote Matcher settings');
+  }, false);
+}
+
+/**
+ * Menu item: after the user confirms, deletes everything Footnote Matcher has
+ * stored in this document (the last match, the saved style and the
+ * settings). Changes no footnotes. Document properties belong to this
+ * add-on alone, so deleting them all removes nothing else's data.
+ */
+function clearSavedData() {
+  runWithFriendlyErrors_(() => {
+    const ui = DocumentApp.getUi();
+    const properties = PropertiesService.getDocumentProperties();
+    if (Object.keys(properties.getProperties()).length === 0) {
+      ui.alert(
+        'Nothing to clear',
+        'Footnote Matcher has no saved data in this document.',
+        ui.ButtonSet.OK
+      );
+      return;
+    }
+    const answer = ui.alert(
+      'Clear saved data?',
+      'This deletes your last match, your saved style and your Settings choices from this document. ' +
+        'Your footnotes keep their current formatting. This can\'t be undone.',
+      ui.ButtonSet.YES_NO
+    );
+    if (answer !== ui.Button.YES) return;
+    properties.deleteAllProperties();
+    ui.alert(
+      'Saved data cleared',
+      'Footnote Matcher no longer has any saved data in this document. Settings are back to their defaults.',
+      ui.ButtonSet.OK
+    );
   }, false);
 }
 

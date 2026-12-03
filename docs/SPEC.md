@@ -8,7 +8,7 @@ It replaces [Footnote Style](https://github.com/davidrthorn/footnote-style) by D
 
 ## User-facing behavior
 
-The add-on adds one menu under **Extensions → Footnote Matcher**, in two sections with **Settings** below a separator:
+The add-on adds one menu under **Extensions → Footnote Matcher**, in two sections with **Settings** and **Clear saved data** below a separator:
 
 | Section | Menu item | What it does |
 |---|---|---|
@@ -19,6 +19,7 @@ The add-on adds one menu under **Extensions → Footnote Matcher**, in two secti
 | 2 | **Apply saved style** | Applies the saved style to every footnote paragraph. Leaves the last match alone, so Reapply still uses it. If no style is saved yet, shows a short alert explaining how to save one. |
 | 2 | **Apply saved style to selected footnote** | Like Apply saved style, but changes only the [selected footnote](#selected-footnote). |
 | — | **Settings** | Opens a dialog for turning groups of attributes on or off for this document (see [Settings](#settings)). |
+| — | **Clear saved data** | Asks for confirmation, then deletes everything the add-on has stored in this document: the last match, the saved style and the settings. Changes no footnotes. Afterward, settings are back to their defaults, and Reapply and Apply saved style show their "nothing stored" alerts. Choosing **No** changes nothing. If nothing is stored, a short alert says so without asking. |
 
 The saved style lets a document fall back to a known style after experimenting with Match.
 
@@ -128,7 +129,7 @@ The **Settings** dialog has one checkbox per group of attributes in **Text**, **
 ## Scope and permissions
 
 - Only touches the open document: `@OnlyCurrentDoc` / `documents.currentonly` scope, plus `script.container.ui` for the menu and alerts.
-- Stores everything per document in `PropertiesService.getDocumentProperties()`, each as a single JSON string: the last match (key: `footnoteStyle`), the saved style (key: `footnoteSavedStyle`), and the settings (key: `footnoteSettings`).
+- Stores everything per document in `PropertiesService.getDocumentProperties()`, each as a single JSON string: the last match (key: `footnoteStyle`), the saved style (key: `footnoteSavedStyle`), and the settings (key: `footnoteSettings`). **Clear saved data** removes them with `deleteAllProperties()`, which only reaches this add-on's properties in this document.
 - The Settings dialog is built with `HtmlService` from `src/Settings.html` and needs no extra scopes.
 - No network calls from the add-on's code and no analytics. The only outside resource is Google's add-on stylesheet (`ssl.gstatic.com`), which the Settings dialog loads.
 - Errors are logged with `console.error`, and the manifest's `"exceptionLogging": "STACKDRIVER"` sends uncaught errors to the developer's Google Cloud logs. Error messages don't include document text.
@@ -166,7 +167,10 @@ The **Settings** dialog has one checkbox per group of attributes in **Text**, **
 - [ ] Right after a Match, run Match again from the same footnote → alert "Footnotes already match"; nothing changes. Run Reapply → the same alert.
 - [ ] Change one footnote's size, run Reapply → that footnote matches again and no alert is shown.
 - [ ] Run Reapply in a fresh doc with no last match → helpful alert.
-- [ ] The menu shows Match, Reapply and Reapply to selected footnote, then a separator, then Save selection as saved style, Apply saved style and Apply saved style to selected footnote, then a separator, then Settings.
+- [ ] The menu shows Match, Reapply and Reapply to selected footnote, then a separator, then Save selection as saved style, Apply saved style and Apply saved style to selected footnote, then a separator, then Settings and Clear saved data.
+- [ ] Run Match, save a saved style and turn **Highlight** off. Run Clear saved data and choose **No** → Reapply, Apply saved style and Settings still use what was stored.
+- [ ] Run Clear saved data again and choose **Yes** → "Saved data cleared"; no footnote changes. Reapply and Apply saved style show their "nothing stored" alerts, and Settings opens with the defaults.
+- [ ] Run Clear saved data in a document with nothing stored → alert "Nothing to clear"; no confirmation is asked.
 - [ ] Run Match. Change the size of footnotes 3, 4 and 9. Select body text containing the reference numbers 3 and 4 and run Reapply to selected footnote → footnotes 3 and 4 match again; footnote 9 keeps its changed size.
 - [ ] Click inside footnote 9 and run Reapply to selected footnote → footnote 9 matches; no other footnote changes.
 - [ ] Select only part of a footnote's text and run Reapply to selected footnote → the whole footnote matches.
